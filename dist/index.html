@@ -46,9 +46,20 @@
       <div class="section-heading">
         <div>
           <h2 id="graph-heading">Wissensgraph</h2>
-          <p>Wähle ein Werk. Jeder Knoten führt zu einer Aussage aus der veröffentlichten Objektgeschichte.</p>
+          <p>Wähle ein Werk. Die Knoten zeigen veröffentlichte Aussagen, Recherchehinweise und ihre Quellen.</p>
         </div>
         <div class="scope"><span aria-hidden="true"></span> Vier Werke im Pilot</div>
+      </div>
+      <div class="research-update">
+        <div>
+          <h3>Ergänzende Quellenrecherche</h3>
+          <p>Ein abgelehntes Kaufangebot zu <i>Eisgang</i> und eine mögliche frühe Spur zu <i>Der Schlaf</i>.</p>
+        </div>
+        <div class="research-links">
+          <a class="text-link" href="?werk=eisgang&amp;knoten=angebot-1931#graph">Eisgang · 1931</a>
+          <a class="text-link" href="?werk=schlaf&amp;knoten=lerolle-studie#graph">Der Schlaf · Lerolle-Studie</a>
+          <a class="text-link" href="../docs/Forschungsnotiz_Staedel_Quellenrecherche.docx" download>Forschungsnotiz (Word)</a>
+        </div>
       </div>
       <div class="workspace">
         <div id="work-tabs" class="work-tabs" role="tablist" aria-label="Pilotwerk auswählen"></div>
@@ -67,7 +78,7 @@
             </div>
             <div id="timeline" class="timeline" hidden></div>
             <div id="filters" class="filters" role="group" aria-label="Aussagen nach Status filtern"></div>
-            <p id="graph-hint" class="graph-hint">Die Linien verbinden das Werk mit seinen Katalogaussagen.</p>
+            <p id="graph-hint" class="graph-hint">Die Linien verbinden das Werk mit Aussagen und Recherchehinweisen.</p>
           </div>
           <aside class="inspector" aria-label="Ausgewählter Knoten">
             <div class="inspector-caption"><span class="mark small" aria-hidden="true"><i></i><i></i><i></i></span> Aussage im Detail</div>
@@ -104,7 +115,7 @@
         <div class="method-details">
           <details open>
             <summary>Wie die Aussagen modelliert sind</summary>
-            <p>Jede Aussage bezieht sich auf ein Werk und eine Fundstelle. Ein ungefährer Zeitpunkt, ein vermuteter Vorgang und eine ausdrücklich offene Eigentumsfrage lassen sich getrennt erfassen. Die Reihenfolge in der Zeitleiste folgt der veröffentlichten Objektgeschichte und ihrem Erläuterungstext.</p>
+            <p>Jede Aussage bezieht sich auf ein Werk und mindestens eine Fundstelle. Der Graph kennzeichnet ungefähre Datierungen, Hypothesen, spätere Erinnerungen und offene Werkzuordnungen. Ergänzende Aussagen verlinken das Werkverzeichnis, den Archivnachweis oder den historischen Katalog direkt am Knoten.</p>
           </details>
           <details>
             <summary>Wie Eigentum und Verwahrung unterschieden werden</summary>
@@ -116,14 +127,14 @@
           </details>
           <details>
             <summary>Wie eine Lücke zu einer Recherchefrage wird</summary>
-            <p>Beim <i>Eisgang</i> grenzen Fritz Neuberger und die spätestens 1952 genannte Privatsammlung den offenen Abschnitt im Katalog ein. Die daraus ableitbare Frage betrifft die Stationen dazwischen. Die beiden Einträge geben Anhaltspunkte für die Suche, während die tatsächlichen Grenzen der Lücke offenbleiben.</p>
+            <p>Beim <i>Eisgang</i> reicht der laut Städel belegte Besitz Fritz Neubergers bis mindestens Dezember 1931. 1952 ist das Werk wieder in Frankfurter Privatbesitz belegt. Die spätere Erinnerung an 1939 liefert einen eigenen Anhaltspunkt. Offen bleibt, wer das Werk aus dem Besitz der Neubergers übernahm und wer es 1952 besaß.</p>
           </details>
         </div>
       </div>
       <div class="export-strip">
         <div>
           <h3>Pilotdaten weiterverwenden</h3>
-          <p>Die vier Werke und ihre veröffentlichten Aussagen mit Status, Quellen und Recherchefragen.</p>
+          <p>Die vier Werke mit Aussagen, Recherchehinweisen und den jeweils zugehörigen Quellen.</p>
         </div>
         <div class="export-actions">
           <button type="button" class="button outline" data-export="turtle">RDF / Turtle</button>

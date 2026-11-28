@@ -154,11 +154,23 @@ function renderInspector(record) {
     const group = element("div", "anchors");
     const list = element("ol");
     for (const anchor of record.anchors) list.append(element("li", "", anchor));
-    group.append(element("h4", "", "Anhaltspunkte im Katalog"), list);
+    group.append(element("h4", "", "Anhaltspunkte in den Quellen"), list);
     nodes.push(group);
   }
   if (record?.note) nodes.push(element("p", "inspector-note", record.note));
-  nodes.push(externalLink(work.source, "Im Städel-Katalog nachlesen", "inspector-source"));
+  if (record?.sources) {
+    const group = element("div", "statement-sources");
+    const list = element("ul", "");
+    for (const source of record.sources) {
+      const entry = element("li", "");
+      entry.append(externalLink(source.url, source.title));
+      list.append(entry);
+    }
+    group.append(element("h4", "", "Quellen zu dieser Aussage"), list);
+    nodes.push(group);
+  } else {
+    nodes.push(externalLink(work.source, "Im Städel-Katalog nachlesen", "inspector-source"));
+  }
   ui.inspector.replaceChildren(...nodes);
 }
 
@@ -211,8 +223,8 @@ function render() {
   ui.stage.hidden = view !== "graph";
   ui.timeline.hidden = view !== "timeline";
   ui.hint.textContent = view === "graph"
-    ? "Die Linien verbinden das Werk mit seinen Katalogaussagen."
-    : "Die Reihenfolge folgt den Einträgen und Erläuterungen im Werkdatensatz.";
+    ? "Die Linien verbinden das Werk mit Aussagen und Recherchehinweisen."
+    : "Die Reihenfolge richtet sich nach den Stationen der Objektgeschichte.";
   if (view === "graph") renderGraph(records);
   else if (selected === "werk" && records.length) selected = records[0].id;
   if (view === "timeline") renderTimeline(records);
@@ -234,7 +246,7 @@ function layoutGraph() {
   if (!root) return;
   const compact = width < 525;
   const rows = Math.ceil(records.length / 2);
-  const height = compact ? Math.max(308, 109 + rows * 79) : Math.max(344, rows * 73 + 62);
+  const height = compact ? Math.max(308, 109 + rows * 79) : Math.max(344, rows * 79 + 62);
   ui.stage.style.setProperty("--stage-height", height + "px");
   const rootCenter = { x: width * 0.5, y: compact ? 43 : height * 0.5 };
   position(root, rootCenter, compact ? "56%" : "24%");

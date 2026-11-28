@@ -1,10 +1,43 @@
 const museum = "https://sammlung.staedelmuseum.de/de/werk/";
 
+const researchSources = {
+  nationalgalerie: {
+    title: "Beckmann-Werkverzeichnis · Aktenverweis, Blatt 676–677",
+    url: "https://max-beckmann.org/research/primaerquellen/b-zentralarchiv-i-ng-0933-angebote-von-gemaelden-1931"
+  },
+  archiv: {
+    title: "Zentralarchiv SMB · I/NG 0933",
+    url: "https://archive.spk-berlin.de/actaproweb/archive.xhtml?id=Vz++++++f991d750-227a-525c-b500-3f0a4cb1a348"
+  },
+  staedelBericht: {
+    title: "Städel Stories · Die Provenienz des Eisgang",
+    url: "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
+  },
+  beckmann: {
+    title: "Beckmann-Werkverzeichnis · Nr. 224",
+    url: "https://max-beckmann.org/gemaelde/224-eisgang"
+  },
+  geffroy: {
+    title: "Gustave Geffroy · L’Œuvre de E. Carrière, Abschnitt „Divers“",
+    url: "https://upload.wikimedia.org/wikipedia/commons/3/3c/L%27oeuvre_de_E._Carri%C3%A8re%3B_%28IA_gri_33125007998145%29.pdf"
+  },
+  paris1907: {
+    title: "Pariser Ausstellungskatalog 1907 · S. 66, Nr. 42–43",
+    url: "https://upload.wikimedia.org/wikipedia/commons/4/44/Exposition_de_l%27uvre_de_Eug%C3%A8ne_Carri%C3%A8re_au_palais_de_l%27%C3%A9cole_nationale_des_beaux-arts%2C_quai_malaquais%2C_Mai-Juin_1907_-_Catalogue_des_uvres_expos%C3%A9es_%28IA_expositiondeluvr00carr%29.pdf"
+  },
+  schlafKatalog: {
+    title: "Städel-Katalog · Der Schlaf, Inv. 2414, Rapetti 352",
+    url: museum + "der-schlaf"
+  }
+};
+
 export const states = {
-  dokumentiert: { label: "Dokumentierte Angabe", short: "Dokumentiert", description: "Eine Angabe, die der Katalog ohne ausdrücklichen Unsicherheitsmarker aufführt." },
+  dokumentiert: { label: "Dokumentierte Angabe", short: "Dokumentiert", description: "Eine Angabe, die eine veröffentlichte Quelle ohne ausdrücklichen Unsicherheitsmarker aufführt." },
   luecke: { label: "Überlieferungslücke", short: "Lücke", description: "Der Katalog markiert einen fehlenden Abschnitt der Objektgeschichte mit drei Punkten." },
   hypothese: { label: "Hypothese", short: "Hypothese", description: "Der Katalog stellt eine historische Angabe als Vermutung oder Wahrscheinlichkeit dar." },
-  offen: { label: "Ausdrücklich offen", short: "Offene Angabe", description: "Der Erläuterungstext benennt eine konkrete ungeklärte Frage, etwa zum Eigentum." }
+  offen: { label: "Ausdrücklich offen", short: "Offene Angabe", description: "Der Erläuterungstext benennt eine konkrete ungeklärte Frage, etwa zum Eigentum." },
+  erinnerung: { label: "Spätere Erinnerung", short: "Erinnerung", description: "Ein später veröffentlichter Bericht gibt die Erinnerung einer Person an den damaligen Zeitpunkt wieder." },
+  zuordnung: { label: "Offene Werkzuordnung", short: "Werkzuordnung", description: "Eine historische Quelle nennt ein ähnliches Werk. Ob es mit dem Städel-Werk identisch ist, bleibt offen." }
 };
 
 export const works = [
@@ -14,7 +47,7 @@ export const works = [
     credit: "Städel Museum, Frankfurt am Main, Eigentum des Städelschen Museums-Vereins e.V. sowie der Bundesrepublik Deutschland.",
     alt: "Expressionistische Ansicht des Mains mit Eisschollen und dunkler Frankfurter Silhouette",
     focus: "luecke",
-    summary: "Eine Lücke in der Besitzgeschichte und eine spätere Vereinbarung mit den Erben.",
+    summary: "Ein abgelehntes Kaufangebot 1931, eine Erinnerung an 1939 und der belegte Verkauf an Alfred Mieth 1953.",
     records: [
       {
         id: "neuberger", label: "Verkauf an Fritz Neuberger", time: "Vor 1928", status: "dokumentiert", eventType: "E8_Acquisition",
@@ -22,24 +55,41 @@ export const works = [
         note: "Der Katalog nennt 1928 als zeitliche Obergrenze für den Verkauf. Ein genaues Verkaufsdatum bleibt offen."
       },
       {
-        id: "luecke", label: "Lücke nach Fritz Neuberger", time: "Zwischen zwei Katalogstationen", status: "luecke",
-        detail: "Der Katalog markiert eine Überlieferungslücke nach der Station Fritz Neuberger und vor der nächsten genannten Privatsammlung. Ihr Bestand ist spätestens 1952 angegeben.",
-        question: "Welche Zwischenstationen oder Eigentumswechsel lassen sich zwischen Fritz Neuberger und der später genannten Privatsammlung belegen?",
-        anchors: ["Verkauf an Fritz Neuberger vor 1928", "Privatsammlung seit mindestens 1952"],
-        note: "Die beiden Angaben sind Anhaltspunkte aus dem Katalog. Die tatsächlichen Grenzen der Lücke bleiben offen."
+        id: "angebot-1931", label: "Abgelehntes Kaufangebot", time: "1931", status: "dokumentiert",
+        detail: "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab. Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an.",
+        anchors: ["Zentralarchiv der Staatlichen Museen zu Berlin, I/NG 0933, Blatt 676–677"],
+        note: "Angebot und Ablehnung sind über den publizierten Aktenverweis erschlossen. Der Wortlaut der Originalblätter bleibt zu prüfen.",
+        sources: [researchSources.nationalgalerie, researchSources.archiv, researchSources.staedelBericht]
+      },
+      {
+        id: "luecke", label: "Lücke nach Fritz Neuberger", time: "Zwischen 1931 und 1952", status: "luecke",
+        detail: "Die veröffentlichten Nachweise reichen für Fritz Neubergers Besitz bis mindestens Dezember 1931. 1952 ist das Gemälde wieder in Frankfurter Privatbesitz belegt.",
+        question: "Wer übernahm das Gemälde aus dem Besitz der Neubergers und wer besaß es 1952 in Frankfurt?",
+        anchors: ["Nachweis bei Fritz Neuberger bis mindestens Dezember 1931", "Frankfurter Privatbesitz 1952"],
+        note: "Die spätere Erinnerung an 1939 gibt einen zusätzlichen Hinweis innerhalb der Lücke. Die Umstände des Übergangs und der Name der Privatsammlung bleiben offen.",
+        sources: [researchSources.staedelBericht, researchSources.beckmann]
+      },
+      {
+        id: "erinnerung-1939", label: "Erinnerung an den Besitz", time: "1939, später berichtet", status: "erinnerung",
+        detail: "Der Sohn der Neubergers erinnerte sich nach dem Krieg, dass sich das Gemälde bei seiner Emigration 1939 noch im Besitz seiner Eltern befand.",
+        note: "Das Jahr 1939 bezeichnet den Zeitpunkt, auf den sich die Erinnerung bezieht.",
+        sources: [researchSources.staedelBericht]
       },
       {
         id: "privat", label: "Privatsammlung", time: "Seit mindestens 1952", status: "dokumentiert",
-        detail: "Die nächste Station im Städel-Katalog ist eine Privatsammlung. Der Katalog nennt sie seit mindestens 1952.",
-        note: "Ein Name der Sammlung und eine frühere Datierung bleiben im Eintrag offen."
+        detail: "Das Gemälde ist ab spätestens 1952 in einer Privatsammlung nachgewiesen. Der Städel-Bericht nennt Frankfurt als Ort.",
+        note: "Der Name der Sammlung und ein früherer Zeitpunkt bleiben offen.",
+        sources: [researchSources.staedelBericht]
       },
       {
-        id: "mieth", label: "Verkauf an Alfred Mieth", time: "Ohne Datum", status: "dokumentiert", eventType: "E8_Acquisition",
-        detail: "Die Kunsthändlerin Hanna Bekker vom Rath in Frankfurt verkaufte das Bild an Alfred Mieth in Wiesbaden. Ein Datum führt der Katalog an dieser Stelle nicht auf."
+        id: "mieth", label: "Verkauf an Alfred Mieth", time: "1953", status: "dokumentiert", eventType: "E8_Acquisition",
+        detail: "1953 gelangte das Gemälde über Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden. Das Beckmann-Werkverzeichnis führt Mieth bis 1967 als Besitzer.",
+        sources: [researchSources.beckmann, researchSources.staedelBericht]
       },
       {
-        id: "nachlass", label: "Nachlass Alfred Mieth", time: "Ohne Datum", status: "dokumentiert",
-        detail: "Der Werkdatensatz führt den Wiesbadener Nachlass Alfred Mieths als nächste Station auf."
+        id: "nachlass", label: "Nachlass Alfred Mieth", time: "1967 bis 1994", status: "dokumentiert",
+        detail: "Das Werkverzeichnis verzeichnet nach der Station Alfred Mieth von 1967 bis zum Erwerb 1994 Wiesbadener Privatbesitz aus einem Vermächtnis.",
+        sources: [researchSources.beckmann]
       },
       {
         id: "verein", label: "Erwerb durch den Museums-Verein", time: "1994", status: "dokumentiert", eventType: "E8_Acquisition",
@@ -91,7 +141,7 @@ export const works = [
     source: museum + "der-schlaf", image: "./assets/schlaf.jpg",
     credit: "Städel Museum, Frankfurt am Main.", alt: "Dunkeltonige Malerei einer schlafenden Mutter mit ihrem Kind",
     focus: "luecke-auktion",
-    summary: "Eine markierte Lücke zwischen einem vermuteten Nachlass und einer datierten Auktion.",
+    summary: "Eine mögliche frühe Spur bei Henry Lerolle und eine Lücke vor der Genfer Auktion 2004.",
     records: [
       {
         id: "fruehe-luecke", label: "Frühe Objektgeschichte", time: "Vor der Station Lerolle", status: "luecke",
@@ -102,6 +152,14 @@ export const works = [
       {
         id: "lerolle", label: "Henry Lerolle", time: "Ohne Erwerbsdatum", status: "dokumentiert",
         detail: "Henry Lerolle in Paris ist die erste namentlich verzeichnete Station in der Objektgeschichte."
+      },
+      {
+        id: "lerolle-studie", label: "Mögliche Lerolle-Studie", time: "Historischer Katalogeintrag", status: "zuordnung",
+        detail: "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle. Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert.",
+        question: "Ist die bei Geffroy genannte Studie mit dem Frankfurter Gemälde identisch?",
+        anchors: ["Geffroy nennt H. Lerolle und ähnliche Maße", "Städel-Gemälde, Inv. 2414, Werkverzeichnis Rapetti Nr. 352"],
+        note: "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm. Die Identität der Lerolle-Studie bleibt offen.",
+        sources: [researchSources.geffroy, researchSources.schlafKatalog, researchSources.paris1907]
       },
       {
         id: "nachlass-lerolle", label: "Nachlass Henry Lerolle", time: "1929, vermutet", status: "hypothese",

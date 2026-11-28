@@ -39,9 +39,10 @@ export function turtleExport() {
         "p:status p:" + record.status,
         "p:katalogreihenfolge " + (index + 1),
         "p:zeitangabe " + q(record.time),
-        "p:inhalt " + q(record.detail),
-        "dct:source <" + item.source + ">"
+        "p:inhalt " + q(record.detail)
       ];
+      const sources = record.sources ?? [{ url: item.source }];
+      for (const source of sources) attributes.push("dct:source <" + source.url + ">");
       if (record.eventType) attributes.push("p:beschreibtEreignistyp crm:" + record.eventType);
       if (record.question) attributes.push("p:recherchefrage " + q(record.question));
       if (record.note) attributes.push("p:hinweis " + q(record.note));
