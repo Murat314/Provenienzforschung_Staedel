@@ -3,30 +3,42 @@ const museum = "https://sammlung.staedelmuseum.de/de/werk/";
 const researchSources = {
   nationalgalerie: {
     title: "Beckmann-Werkverzeichnis · Aktenverweis, Blatt 676–677",
+    origin: "extern",
     url: "https://max-beckmann.org/research/primaerquellen/b-zentralarchiv-i-ng-0933-angebote-von-gemaelden-1931"
   },
   archiv: {
     title: "Zentralarchiv SMB · I/NG 0933",
+    origin: "extern",
     url: "https://archive.spk-berlin.de/actaproweb/archive.xhtml?id=Vz++++++f991d750-227a-525c-b500-3f0a4cb1a348"
   },
   staedelBericht: {
     title: "Städel Stories · Die Provenienz des Eisgang",
+    origin: "staedel",
     url: "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
+  },
+  eisgangKatalog: {
+    title: "Städel-Katalog · Eisgang, Inv. 2169",
+    origin: "staedel",
+    url: museum + "eisgang"
   },
   beckmann: {
     title: "Beckmann-Werkverzeichnis · Nr. 224",
+    origin: "extern",
     url: "https://max-beckmann.org/gemaelde/224-eisgang"
   },
   geffroy: {
     title: "Gustave Geffroy · L’Œuvre de E. Carrière, Abschnitt „Divers“",
+    origin: "extern",
     url: "https://upload.wikimedia.org/wikipedia/commons/3/3c/L%27oeuvre_de_E._Carri%C3%A8re%3B_%28IA_gri_33125007998145%29.pdf"
   },
   paris1907: {
     title: "Pariser Ausstellungskatalog 1907 · S. 66, Nr. 42–43",
+    origin: "extern",
     url: "https://upload.wikimedia.org/wikipedia/commons/4/44/Exposition_de_l%27uvre_de_Eug%C3%A8ne_Carri%C3%A8re_au_palais_de_l%27%C3%A9cole_nationale_des_beaux-arts%2C_quai_malaquais%2C_Mai-Juin_1907_-_Catalogue_des_uvres_expos%C3%A9es_%28IA_expositiondeluvr00carr%29.pdf"
   },
   schlafKatalog: {
     title: "Städel-Katalog · Der Schlaf, Inv. 2414, Rapetti 352",
+    origin: "staedel",
     url: museum + "der-schlaf"
   }
 };
@@ -40,14 +52,49 @@ export const states = {
   zuordnung: { label: "Offene Werkzuordnung", short: "Werkzuordnung", description: "Eine historische Quelle nennt ein ähnliches Werk. Ob es mit dem Städel-Werk identisch ist, bleibt offen." }
 };
 
+export const origins = {
+  staedel: { label: "Städel Museum" },
+  extern: { label: "Externe Quelle", short: "Extern" },
+  gemischt: { label: "Städel und externe Quellen", short: "Teils extern" }
+};
+
 export const works = [
   {
     id: "eisgang", artist: "Max Beckmann", title: "Eisgang", year: "1923", inventory: "Inv. 2169",
-    source: museum + "eisgang", image: "./assets/eisgang.jpg",
+    source: researchSources.eisgangKatalog.url, image: "./assets/eisgang.jpg",
     credit: "Städel Museum, Frankfurt am Main, Eigentum des Städelschen Museums-Vereins e.V. sowie der Bundesrepublik Deutschland.",
     alt: "Expressionistische Ansicht des Mains mit Eisschollen und dunkler Frankfurter Silhouette",
     focus: "luecke",
     summary: "Ein abgelehntes Kaufangebot 1931, eine Erinnerung an 1939 und der belegte Verkauf an Alfred Mieth 1953.",
+    acquisition: {
+      id: "eisgang-mieth-1953",
+      recordId: "mieth",
+      label: "Erwerb von Eisgang durch Alfred Mieth",
+      type: "E8_Acquisition",
+      relations: [
+        {
+          property: "P24_transferred_title_of", role: "Werk",
+          target: { id: "eisgang", kind: "work", type: "E22_Human-Made_Object", label: "Eisgang · Inv. 2169" },
+          sources: [researchSources.eisgangKatalog, researchSources.beckmann]
+        },
+        {
+          property: "P22_transferred_title_to", role: "Erwerber",
+          target: { id: "alfred-mieth", type: "E21_Person", label: "Alfred Mieth" },
+          sources: [researchSources.eisgangKatalog, researchSources.beckmann]
+        },
+        {
+          property: "P11_had_participant", role: "Am Verkauf beteiligt",
+          target: { id: "hanna-bekker-vom-rath", type: "E21_Person", label: "Hanna Bekker vom Rath" },
+          sources: [researchSources.eisgangKatalog]
+        },
+        {
+          property: "P4_has_time-span", role: "Jahr des Erwerbs",
+          target: { id: "1953", type: "E52_Time-Span", label: "1953", earliest: "1953-01-01T00:00:00", latest: "1954-01-01T00:00:00" },
+          sources: [researchSources.beckmann]
+        }
+      ],
+      openQuestion: "Wer gab das Eigentum ab (P23)? Die verlinkten Quellen lassen diese Frage offen."
+    },
     records: [
       {
         id: "neuberger", label: "Verkauf an Fritz Neuberger", time: "Vor 1928", status: "dokumentiert", eventType: "E8_Acquisition",
@@ -56,10 +103,12 @@ export const works = [
       },
       {
         id: "angebot-1931", label: "Abgelehntes Kaufangebot", time: "1931", status: "dokumentiert",
-        detail: "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab. Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an.",
+        details: [
+          { text: "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab.", sources: [researchSources.nationalgalerie, researchSources.archiv] },
+          { text: "Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an.", sources: [researchSources.staedelBericht] }
+        ],
         anchors: ["Zentralarchiv der Staatlichen Museen zu Berlin, I/NG 0933, Blatt 676–677"],
-        note: "Angebot und Ablehnung sind über den publizierten Aktenverweis erschlossen. Der Wortlaut der Originalblätter bleibt zu prüfen.",
-        sources: [researchSources.nationalgalerie, researchSources.archiv, researchSources.staedelBericht]
+        note: "Angebot und Ablehnung sind über den publizierten Aktenverweis erschlossen. Der Wortlaut der Originalblätter bleibt zu prüfen."
       },
       {
         id: "luecke", label: "Lücke nach Fritz Neuberger", time: "Zwischen 1931 und 1952", status: "luecke",
@@ -67,7 +116,8 @@ export const works = [
         question: "Wer übernahm das Gemälde aus dem Besitz der Neubergers und wer besaß es 1952 in Frankfurt?",
         anchors: ["Nachweis bei Fritz Neuberger bis mindestens Dezember 1931", "Frankfurter Privatbesitz 1952"],
         note: "Die spätere Erinnerung an 1939 gibt einen zusätzlichen Hinweis innerhalb der Lücke. Die Umstände des Übergangs und der Name der Privatsammlung bleiben offen.",
-        sources: [researchSources.staedelBericht, researchSources.beckmann]
+        sources: [researchSources.staedelBericht],
+        relatedSources: [researchSources.beckmann]
       },
       {
         id: "erinnerung-1939", label: "Erinnerung an den Besitz", time: "1939, später berichtet", status: "erinnerung",
@@ -83,8 +133,10 @@ export const works = [
       },
       {
         id: "mieth", label: "Verkauf an Alfred Mieth", time: "1953", status: "dokumentiert", eventType: "E8_Acquisition",
-        detail: "1953 gelangte das Gemälde über Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden. Das Beckmann-Werkverzeichnis führt Mieth bis 1967 als Besitzer.",
-        sources: [researchSources.beckmann, researchSources.staedelBericht]
+        details: [
+          { text: "Der Städel-Katalog verzeichnet den Verkauf durch Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden.", sources: [researchSources.eisgangKatalog] },
+          { text: "Das Beckmann-Werkverzeichnis datiert Mieths Erwerb auf 1953 und nennt ihn bis 1967 als Besitzer.", sources: [researchSources.beckmann] }
+        ]
       },
       {
         id: "nachlass", label: "Nachlass Alfred Mieth", time: "1967 bis 1994", status: "dokumentiert",
@@ -155,11 +207,14 @@ export const works = [
       },
       {
         id: "lerolle-studie", label: "Mögliche Lerolle-Studie", time: "Historischer Katalogeintrag", status: "zuordnung",
-        detail: "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle. Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert.",
+        details: [
+          { text: "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle.", sources: [researchSources.geffroy] },
+          { text: "Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert.", sources: [researchSources.schlafKatalog] },
+          { text: "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm.", sources: [researchSources.paris1907] }
+        ],
         question: "Ist die bei Geffroy genannte Studie mit dem Frankfurter Gemälde identisch?",
         anchors: ["Geffroy nennt H. Lerolle und ähnliche Maße", "Städel-Gemälde, Inv. 2414, Werkverzeichnis Rapetti Nr. 352"],
-        note: "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm. Die Identität der Lerolle-Studie bleibt offen.",
-        sources: [researchSources.geffroy, researchSources.schlafKatalog, researchSources.paris1907]
+        note: "Die Identität der Lerolle-Studie bleibt offen."
       },
       {
         id: "nachlass-lerolle", label: "Nachlass Henry Lerolle", time: "1929, vermutet", status: "hypothese",
@@ -216,10 +271,26 @@ export const works = [
 ];
 
 export const bibliography = [
-  { title: "Konzept der Digitalen Sammlung", author: "Städel Museum", detail: "Kennzeichnung von Überlieferungslücken, ungesicherten Angaben und Bildnachnutzung.", url: "https://sammlung.staedelmuseum.de/de/konzept" },
-  { title: "Forschung & Restaurierung", author: "Städel Museum", detail: "Provenienzforschung und Historisches Archiv des Museums.", url: "https://www.staedelmuseum.de/de/das-staedel/forschung-restaurierung" },
-  { title: "PROV-A", author: "Fabio Mariani · 2025", detail: "Ein Werkzeug für strukturierte Provenienzdaten und Abfragen zu fehlenden Angaben.", url: "https://doi.org/10.17175/2025_012" },
-  { title: "Introducing VISU", author: "Fabio Mariani · COMHUM 2022", detail: "Kategorien für Vagheit, Unvollständigkeit, Subjektivität und Unsicherheit in Provenienzangaben.", url: "https://nbn-resolving.org/urn:nbn:de:0074-3602-3" },
-  { title: "CIDOC CRM", author: "ICOM CIDOC · Version 7.1.3", detail: "Referenzmodell für Kulturerbedaten. E8 beschreibt Eigentumsübertragung, E10 den Wechsel der Verwahrung.", url: "https://cidoc-crm.org/sites/default/files/Documents/cidoc_crm_version_7.1.3.html" },
-  { title: "CRMinf", author: "CIDOC CRM", detail: "Erweiterung zur Beschreibung von Schlussfolgerungen und Argumentation.", url: "https://cidoc-crm.org/crminf" }
+  { title: "Konzept der Digitalen Sammlung", author: "Städel Museum", origin: "staedel", detail: "Kennzeichnung von Überlieferungslücken, ungesicherten Angaben und Bildnachnutzung.", url: "https://sammlung.staedelmuseum.de/de/konzept" },
+  { title: "Forschung & Restaurierung", author: "Städel Museum", origin: "staedel", detail: "Provenienzforschung und Historisches Archiv des Museums.", url: "https://www.staedelmuseum.de/de/das-staedel/forschung-restaurierung" },
+  { title: "PROV-A", author: "Fabio Mariani · 2025", origin: "extern", detail: "Ein Werkzeug für strukturierte Provenienzdaten und Abfragen zu fehlenden Angaben.", url: "https://doi.org/10.17175/2025_012" },
+  { title: "Introducing VISU", author: "Fabio Mariani · COMHUM 2022", origin: "extern", detail: "Kategorien für Vagheit, Unvollständigkeit, Subjektivität und Unsicherheit in Provenienzangaben.", url: "https://nbn-resolving.org/urn:nbn:de:0074-3602-3" },
+  { title: "CIDOC CRM", author: "ICOM CIDOC · Version 7.1.3", origin: "extern", detail: "Referenzmodell für Kulturerbedaten. E8 beschreibt Eigentumsübertragung, E10 den Wechsel der Verwahrung.", url: "https://cidoc-crm.org/sites/default/files/Documents/cidoc_crm_version_7.1.3.html" },
+  { title: "CRMinf", author: "CIDOC CRM", origin: "extern", detail: "Erweiterung zur Beschreibung von Schlussfolgerungen und Argumentation.", url: "https://cidoc-crm.org/crminf" }
 ];
+
+export function recordOrigin(record) {
+  return record.details ? "gemischt" : (record.sources?.[0]?.origin ?? "staedel");
+}
+
+export function recordDetails(item, record) {
+  return record.details ?? [{
+    text: record.detail,
+    sources: record.sources ?? [{ url: item.source, title: "Im Städel-Katalog nachlesen", origin: "staedel" }]
+  }];
+}
+
+export function recordSources(item, record) {
+  const sources = recordDetails(item, record).flatMap(detail => detail.sources);
+  return [...new Map(sources.map(source => [source.url, source])).values()];
+}

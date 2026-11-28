@@ -1,4 +1,4 @@
-import { bibliography, states, works } from "./data.js";
+import { bibliography, origins, recordDetails, recordOrigin, recordSources, states, works } from "./data.js";
 import { jsonExport, turtleExport } from "./export.js";
 
 const ui = {
@@ -12,6 +12,7 @@ const ui = {
   count: document.querySelector("#record-count"),
   hint: document.querySelector("#graph-hint"),
   inspector: document.querySelector("#inspector-content"),
+  acquisition: document.querySelector("#erwerb-eisgang"),
   views: [...document.querySelectorAll("[data-view]")]
 };
 
@@ -42,6 +43,24 @@ function externalLink(url, label, className) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   return link;
+}
+
+function originLabel(origin) {
+  return element("span", "origin-label origin-" + origin, origins[origin].label);
+}
+
+function sourceLinks(sources, heading) {
+  const group = element("div", "statement-sources");
+  const list = element("ul");
+  for (const source of sources) {
+    const entry = element("li");
+    entry.append(externalLink(source.url, source.title));
+    if (heading) entry.append(originLabel(source.origin));
+    list.append(entry);
+  }
+  if (heading) group.append(element("h4", "", heading));
+  group.append(list);
+  return group;
 }
 
 function dot() {
@@ -139,15 +158,34 @@ function renderInspector(record) {
   const state = states[status];
   const badge = element("div", "pill status-" + status);
   badge.append(dot(), document.createTextNode(state?.label ?? "Werk"));
+  const badges = element("div", "inspector-badges");
+  badges.append(badge);
+  if (record) badges.append(originLabel(recordOrigin(record)));
   const nodes = [
-    badge,
+    badges,
     element("h3", "", record?.label ?? work.title),
-    element("p", "inspector-time", record?.time ?? (work.artist + " · " + work.year + " · " + work.inventory)),
-    element("p", "inspector-detail", record?.detail ?? work.summary)
+    element("p", "inspector-time", record?.time ?? (work.artist + " · " + work.year + " · " + work.inventory))
   ];
+  if (record) {
+    if (record.id === work.acquisition?.recordId) {
+      const link = element("a", "acquisition-link", "Erwerbsereignis im Graphen ansehen");
+      link.href = "#erwerb-eisgang";
+      nodes.push(link);
+    }
+    for (const detail of recordDetails(work, record)) {
+      const part = element("div", "statement-detail");
+      if (record.details) part.append(originLabel(detail.sources[0].origin));
+      part.append(element("p", "inspector-detail", detail.text), sourceLinks(detail.sources));
+      nodes.push(part);
+    }
+  } else {
+    nodes.push(element("p", "project-label", "Zusammenfassung des Projekts"),
+      element("p", "inspector-detail", work.summary),
+      externalLink(work.source, "Im Städel-Katalog nachlesen", "inspector-source"));
+  }
   if (record?.question) {
     const question = element("div", "question");
-    question.append(element("h4", "", "Offene Recherchefrage"), element("p", "", record.question));
+    question.append(element("h4", "", "Recherchefrage des Projekts"), element("p", "", record.question));
     nodes.push(question);
   }
   if (record?.anchors) {
@@ -157,28 +195,24 @@ function renderInspector(record) {
     group.append(element("h4", "", "Anhaltspunkte in den Quellen"), list);
     nodes.push(group);
   }
-  if (record?.note) nodes.push(element("p", "inspector-note", record.note));
-  if (record?.sources) {
-    const group = element("div", "statement-sources");
-    const list = element("ul", "");
-    for (const source of record.sources) {
-      const entry = element("li", "");
-      entry.append(externalLink(source.url, source.title));
-      list.append(entry);
-    }
-    group.append(element("h4", "", "Quellen zu dieser Aussage"), list);
-    nodes.push(group);
-  } else {
-    nodes.push(externalLink(work.source, "Im Städel-Katalog nachlesen", "inspector-source"));
+  if (record?.note) {
+    const note = element("div", "inspector-note");
+    note.append(element("p", "project-label", "Einordnung des Projekts"), element("p", "", record.note));
+    nodes.push(note);
   }
+  if (record?.relatedSources) nodes.push(sourceLinks(record.relatedSources, "Weiterführende Quelle"));
   ui.inspector.replaceChildren(...nodes);
 }
 
 function makeRecordButton(record, timeline = false) {
   const node = button((timeline ? "timeline-entry" : "node") + " status-" + record.status);
+  const origin = origins[recordOrigin(record)];
   node.dataset.record = record.id;
-  node.setAttribute("aria-label", [record.label, record.time, states[record.status].label].join(" · "));
-  node.append(dot(), element("span", "node-title", record.label), element("span", "node-time", record.time));
+  node.setAttribute("aria-label", [record.label, record.time, states[record.status].label, origin.label].join(" · "));
+  const metadata = element("span", "node-meta");
+  metadata.append(element("span", "node-time", record.time));
+  if (origin.short) metadata.append(element("span", "node-origin", origin.short));
+  node.append(dot(), element("span", "node-title", record.label), metadata);
   node.addEventListener("click", () => pickRecord(record.id));
   return node;
 }
@@ -202,6 +236,27 @@ function renderTimeline(records) {
   }
   if (!records.length) list.append(element("li", "", "Für dieses Werk gibt es keine Angabe mit diesem Status."));
   ui.timeline.replaceChildren(list);
+}
+
+function renderAcquisition(acquisition) {
+  ui.acquisition.hidden = !acquisition;
+  if (!acquisition) return;
+
+  const heading = element("h3", "", "Eigentumsübertragung im CIDOC CRM");
+  heading.id = "acquisition-heading";
+  const eventNode = element("div", "acquisition-event");
+  eventNode.append(element("span", "acquisition-type", "E8 Acquisition"), element("h4", "", acquisition.label));
+  const relations = element("ul", "acquisition-relations");
+  for (const relation of acquisition.relations) {
+    const branch = element("li");
+    const card = element("div", "acquisition-target");
+    const code = relation.property.split("_")[0];
+    const relationName = element("p", "acquisition-role", relation.role + " · " + code);
+    card.append(relationName, element("h4", "", relation.target.label), sourceLinks(relation.sources, "Fundstellen"));
+    branch.append(card);
+    relations.append(branch);
+  }
+  ui.acquisition.replaceChildren(heading, eventNode, relations, element("p", "acquisition-question", acquisition.openQuestion));
 }
 
 function render() {
@@ -228,6 +283,7 @@ function render() {
   if (view === "graph") renderGraph(records);
   else if (selected === "werk" && records.length) selected = records[0].id;
   if (view === "timeline") renderTimeline(records);
+  renderAcquisition(work.acquisition);
   updateSelection();
 }
 
@@ -246,7 +302,8 @@ function layoutGraph() {
   if (!root) return;
   const compact = width < 525;
   const rows = Math.ceil(records.length / 2);
-  const height = compact ? Math.max(308, 109 + rows * 79) : Math.max(344, rows * 79 + 62);
+  const rowHeight = records.some(record => origins[recordOrigin(record)].short) ? 90 : 79;
+  const height = compact ? Math.max(308, 109 + rows * rowHeight) : Math.max(344, rows * rowHeight + 62);
   ui.stage.style.setProperty("--stage-height", height + "px");
   const rootCenter = { x: width * 0.5, y: compact ? 43 : height * 0.5 };
   position(root, rootCenter, compact ? "56%" : "24%");
@@ -256,7 +313,7 @@ function layoutGraph() {
     const sideCount = left ? rows : records.length - rows;
     const point = {
       x: width * (compact ? (left ? 0.25 : 0.75) : (left ? 0.176 : 0.824)),
-      y: compact ? 111 + sideIndex * 79 : 33 + (sideIndex + 1) * (height - 66) / (sideCount + 1)
+      y: compact ? 111 + sideIndex * rowHeight : 33 + (sideIndex + 1) * (height - 66) / (sideCount + 1)
     };
     position(node, point, compact ? "43.5%" : "28.5%");
     return { point, record: records[index], node };
@@ -299,6 +356,7 @@ function drawEdges(width, height, root, targets, compact) {
 function renderWorksAndSources() {
   const cards = document.querySelector("#work-cards");
   const sources = document.querySelector("#case-sources");
+  const externalSources = new Map();
   for (const item of works) {
     const card = element("article", "work-card");
     const cover = element("div", "card-art " + item.id);
@@ -325,11 +383,23 @@ function renderWorksAndSources() {
     source.append(externalLink(item.source, item.artist + " · " + item.title));
     source.append(element("p", "", item.inventory + " · Digitale Sammlung. Abbildung: " + item.credit));
     sources.append(source);
+
+    for (const record of item.records) {
+      for (const reference of [...recordSources(item, record), ...(record.relatedSources ?? [])]) {
+        if (reference.origin === "extern") externalSources.set(reference.url, reference);
+      }
+    }
+  }
+  const externalList = document.querySelector("#external-sources");
+  for (const source of externalSources.values()) {
+    const entry = element("li");
+    entry.append(externalLink(source.url, source.title));
+    externalList.append(entry);
   }
   const referenceList = document.querySelector("#bibliography");
   for (const source of bibliography) {
     const entry = element("li");
-    entry.append(externalLink(source.url, source.title), element("p", "", source.author + " · " + source.detail));
+    entry.append(externalLink(source.url, source.title), originLabel(source.origin), element("p", "", source.author + " · " + source.detail));
     referenceList.append(entry);
   }
 }
@@ -349,7 +419,7 @@ function download(format) {
 }
 
 function changeNav() {
-  const hash = location.hash || "#graph";
+  const hash = !location.hash || location.hash === "#erwerb-eisgang" ? "#graph" : location.hash;
   for (const link of document.querySelectorAll(".nav a")) {
     const active = link.hash === hash;
     link.classList.toggle("is-current", active);

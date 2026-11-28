@@ -1,10 +1,14 @@
 @prefix p: <urn:staedel-provenienz-pilot:vokabular:> .
 @prefix w: <urn:staedel-provenienz-pilot:werk:> .
 @prefix a: <urn:staedel-provenienz-pilot:aussage:> .
+@prefix ev: <urn:staedel-provenienz-pilot:ereignis:> .
+@prefix n: <urn:staedel-provenienz-pilot:knoten:> .
 @prefix schema: <https://schema.org/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 p:PublizierteAussage a rdfs:Class ; rdfs:label "Publizierte Aussage"@de .
 p:dokumentiert rdfs:label "Dokumentierte Angabe"@de ; rdfs:comment "Eine Angabe, die eine veröffentlichte Quelle ohne ausdrücklichen Unsicherheitsmarker aufführt."@de .
@@ -13,6 +17,9 @@ p:hypothese rdfs:label "Hypothese"@de ; rdfs:comment "Der Katalog stellt eine hi
 p:offen rdfs:label "Ausdrücklich offen"@de ; rdfs:comment "Der Erläuterungstext benennt eine konkrete ungeklärte Frage, etwa zum Eigentum."@de .
 p:erinnerung rdfs:label "Spätere Erinnerung"@de ; rdfs:comment "Ein später veröffentlichter Bericht gibt die Erinnerung einer Person an den damaligen Zeitpunkt wieder."@de .
 p:zuordnung rdfs:label "Offene Werkzuordnung"@de ; rdfs:comment "Eine historische Quelle nennt ein ähnliches Werk. Ob es mit dem Städel-Werk identisch ist, bleibt offen."@de .
+p:staedel rdfs:label "Städel Museum"@de .
+p:extern rdfs:label "Externe Quelle"@de .
+p:gemischt rdfs:label "Städel und externe Quellen"@de .
 
 w:eisgang a schema:VisualArtwork ;
   rdfs:label "Eisgang"@de ;
@@ -27,6 +34,7 @@ a:eisgang-neuberger a p:PublizierteAussage ;
   p:katalogreihenfolge 1 ;
   p:zeitangabe "Vor 1928"@de ;
   p:inhalt "Zinglers Kabinett für Kunst- und Bücherfreunde in Frankfurt verkaufte das Gemälde vor 1928 an den Frankfurter Sammler Fritz Neuberger."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
   p:beschreibtEreignistyp crm:E8_Acquisition ;
   p:hinweis "Der Katalog nennt 1928 als zeitliche Obergrenze für den Verkauf. Ein genaues Verkaufsdatum bleibt offen."@de .
@@ -37,9 +45,12 @@ a:eisgang-angebot-1931 a p:PublizierteAussage ;
   p:katalogreihenfolge 2 ;
   p:zeitangabe "1931"@de ;
   p:inhalt "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab. Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an."@de ;
+  p:herkunft p:gemischt ;
   dct:source <https://max-beckmann.org/research/primaerquellen/b-zentralarchiv-i-ng-0933-angebote-von-gemaelden-1931> ;
   dct:source <https://archive.spk-berlin.de/actaproweb/archive.xhtml?id=Vz++++++f991d750-227a-525c-b500-3f0a4cb1a348> ;
   dct:source <https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel> ;
+  p:teilangabe [ p:inhalt "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab."@de ; p:herkunft p:extern ; dct:source <https://max-beckmann.org/research/primaerquellen/b-zentralarchiv-i-ng-0933-angebote-von-gemaelden-1931> ; dct:source <https://archive.spk-berlin.de/actaproweb/archive.xhtml?id=Vz++++++f991d750-227a-525c-b500-3f0a4cb1a348> ] ;
+  p:teilangabe [ p:inhalt "Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an."@de ; p:herkunft p:staedel ; dct:source <https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel> ] ;
   p:hinweis "Angebot und Ablehnung sind über den publizierten Aktenverweis erschlossen. Der Wortlaut der Originalblätter bleibt zu prüfen."@de ;
   p:anhaltspunkt "Zentralarchiv der Staatlichen Museen zu Berlin, I/NG 0933, Blatt 676–677"@de .
 a:eisgang-luecke a p:PublizierteAussage ;
@@ -49,8 +60,9 @@ a:eisgang-luecke a p:PublizierteAussage ;
   p:katalogreihenfolge 3 ;
   p:zeitangabe "Zwischen 1931 und 1952"@de ;
   p:inhalt "Die veröffentlichten Nachweise reichen für Fritz Neubergers Besitz bis mindestens Dezember 1931. 1952 ist das Gemälde wieder in Frankfurter Privatbesitz belegt."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel> ;
-  dct:source <https://max-beckmann.org/gemaelde/224-eisgang> ;
+  dct:references <https://max-beckmann.org/gemaelde/224-eisgang> ;
   p:recherchefrage "Wer übernahm das Gemälde aus dem Besitz der Neubergers und wer besaß es 1952 in Frankfurt?"@de ;
   p:hinweis "Die spätere Erinnerung an 1939 gibt einen zusätzlichen Hinweis innerhalb der Lücke. Die Umstände des Übergangs und der Name der Privatsammlung bleiben offen."@de ;
   p:anhaltspunkt "Nachweis bei Fritz Neuberger bis mindestens Dezember 1931"@de ;
@@ -62,6 +74,7 @@ a:eisgang-erinnerung-1939 a p:PublizierteAussage ;
   p:katalogreihenfolge 4 ;
   p:zeitangabe "1939, später berichtet"@de ;
   p:inhalt "Der Sohn der Neubergers erinnerte sich nach dem Krieg, dass sich das Gemälde bei seiner Emigration 1939 noch im Besitz seiner Eltern befand."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel> ;
   p:hinweis "Das Jahr 1939 bezeichnet den Zeitpunkt, auf den sich die Erinnerung bezieht."@de .
 a:eisgang-privat a p:PublizierteAussage ;
@@ -71,6 +84,7 @@ a:eisgang-privat a p:PublizierteAussage ;
   p:katalogreihenfolge 5 ;
   p:zeitangabe "Seit mindestens 1952"@de ;
   p:inhalt "Das Gemälde ist ab spätestens 1952 in einer Privatsammlung nachgewiesen. Der Städel-Bericht nennt Frankfurt als Ort."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel> ;
   p:hinweis "Der Name der Sammlung und ein früherer Zeitpunkt bleiben offen."@de .
 a:eisgang-mieth a p:PublizierteAussage ;
@@ -79,10 +93,14 @@ a:eisgang-mieth a p:PublizierteAussage ;
   p:status p:dokumentiert ;
   p:katalogreihenfolge 6 ;
   p:zeitangabe "1953"@de ;
-  p:inhalt "1953 gelangte das Gemälde über Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden. Das Beckmann-Werkverzeichnis führt Mieth bis 1967 als Besitzer."@de ;
+  p:inhalt "Der Städel-Katalog verzeichnet den Verkauf durch Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden. Das Beckmann-Werkverzeichnis datiert Mieths Erwerb auf 1953 und nennt ihn bis 1967 als Besitzer."@de ;
+  p:herkunft p:gemischt ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
   dct:source <https://max-beckmann.org/gemaelde/224-eisgang> ;
-  dct:source <https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel> ;
-  p:beschreibtEreignistyp crm:E8_Acquisition .
+  p:teilangabe [ p:inhalt "Der Städel-Katalog verzeichnet den Verkauf durch Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden."@de ; p:herkunft p:staedel ; dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ] ;
+  p:teilangabe [ p:inhalt "Das Beckmann-Werkverzeichnis datiert Mieths Erwerb auf 1953 und nennt ihn bis 1967 als Besitzer."@de ; p:herkunft p:extern ; dct:source <https://max-beckmann.org/gemaelde/224-eisgang> ] ;
+  p:beschreibtEreignistyp crm:E8_Acquisition ;
+  p:beschreibtEreignis ev:eisgang-mieth-1953 .
 a:eisgang-nachlass a p:PublizierteAussage ;
   p:betrifftWerk w:eisgang ;
   rdfs:label "Nachlass Alfred Mieth"@de ;
@@ -90,6 +108,7 @@ a:eisgang-nachlass a p:PublizierteAussage ;
   p:katalogreihenfolge 7 ;
   p:zeitangabe "1967 bis 1994"@de ;
   p:inhalt "Das Werkverzeichnis verzeichnet nach der Station Alfred Mieth von 1967 bis zum Erwerb 1994 Wiesbadener Privatbesitz aus einem Vermächtnis."@de ;
+  p:herkunft p:extern ;
   dct:source <https://max-beckmann.org/gemaelde/224-eisgang> .
 a:eisgang-verein a p:PublizierteAussage ;
   p:betrifftWerk w:eisgang ;
@@ -98,6 +117,7 @@ a:eisgang-verein a p:PublizierteAussage ;
   p:katalogreihenfolge 8 ;
   p:zeitangabe "1994"@de ;
   p:inhalt "Der Städelsche Museums-Verein erwarb das Gemälde 1994."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
   p:beschreibtEreignistyp crm:E8_Acquisition .
 a:eisgang-vereinbarung a p:PublizierteAussage ;
@@ -107,8 +127,48 @@ a:eisgang-vereinbarung a p:PublizierteAussage ;
   p:katalogreihenfolge 9 ;
   p:zeitangabe "2017"@de ;
   p:inhalt "Der Städelsche Museums-Verein traf 2017 eine Vereinbarung mit den Erben nach Fritz Neuberger. Das Werk verblieb in Frankfurt."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
   p:hinweis "Der Katalog führt die Vereinbarung und die ältere Überlieferungslücke als eigenständige Angaben."@de .
+
+ev:eisgang-mieth-1953 a crm:E8_Acquisition ;
+  rdfs:label "Erwerb von Eisgang durch Alfred Mieth"@de ;
+  rdfs:comment "Wer gab das Eigentum ab (P23)? Die verlinkten Quellen lassen diese Frage offen."@de ;
+  crm:P24_transferred_title_of w:eisgang ;
+  crm:P22_transferred_title_to n:alfred-mieth ;
+  crm:P11_had_participant n:hanna-bekker-vom-rath ;
+  crm:P4_has_time-span n:1953 .
+w:eisgang a crm:E22_Human-Made_Object .
+[ a rdf:Statement ;
+  rdf:subject ev:eisgang-mieth-1953 ;
+  rdf:predicate crm:P24_transferred_title_of ;
+  rdf:object w:eisgang ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  dct:source <https://max-beckmann.org/gemaelde/224-eisgang> ] .
+n:alfred-mieth a crm:E21_Person ;
+  rdfs:label "Alfred Mieth"@de .
+[ a rdf:Statement ;
+  rdf:subject ev:eisgang-mieth-1953 ;
+  rdf:predicate crm:P22_transferred_title_to ;
+  rdf:object n:alfred-mieth ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  dct:source <https://max-beckmann.org/gemaelde/224-eisgang> ] .
+n:hanna-bekker-vom-rath a crm:E21_Person ;
+  rdfs:label "Hanna Bekker vom Rath"@de .
+[ a rdf:Statement ;
+  rdf:subject ev:eisgang-mieth-1953 ;
+  rdf:predicate crm:P11_had_participant ;
+  rdf:object n:hanna-bekker-vom-rath ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ] .
+n:1953 a crm:E52_Time-Span ;
+  rdfs:label "1953"@de ;
+  crm:P82a_begin_of_the_begin "1953-01-01T00:00:00"^^xsd:dateTime ;
+  crm:P82b_end_of_the_end "1954-01-01T00:00:00"^^xsd:dateTime .
+[ a rdf:Statement ;
+  rdf:subject ev:eisgang-mieth-1953 ;
+  rdf:predicate crm:P4_has_time-span ;
+  rdf:object n:1953 ;
+  dct:source <https://max-beckmann.org/gemaelde/224-eisgang> ] .
 
 w:akt a schema:VisualArtwork ;
   rdfs:label "Akt im Atelier"@de ;
@@ -123,6 +183,7 @@ a:akt-erste-luecke a p:PublizierteAussage ;
   p:katalogreihenfolge 1 ;
   p:zeitangabe "Vor dem vermuteten Depositum"@de ;
   p:inhalt "Zu Beginn der Objektgeschichte markiert der Katalog eine Überlieferungslücke."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
   p:recherchefrage "Welche Besitz- oder Verwahrungsstationen vor dem vermuteten Depositum lassen sich belegen?"@de ;
   p:hinweis "Die zeitliche Lage der Lücke lässt sich aus den Angaben nicht genauer bestimmen."@de ;
@@ -134,6 +195,7 @@ a:akt-kirchner-nachlass a p:PublizierteAussage ;
   p:katalogreihenfolge 2 ;
   p:zeitangabe "Zeitpunkt offen"@de ;
   p:inhalt "Das Städel nennt den Nachlass des Künstlers als wahrscheinliche Herkunft des Gemäldes."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
   p:recherchefrage "Welche Unterlagen könnten die Zuordnung zum Nachlass bestätigen?"@de .
 a:akt-depositum a p:PublizierteAussage ;
@@ -143,6 +205,7 @@ a:akt-depositum a p:PublizierteAussage ;
   p:katalogreihenfolge 3 ;
   p:zeitangabe "Um 1941"@de ;
   p:inhalt "Laut Städel kam das Werk mit hoher Wahrscheinlichkeit um 1941 zusammen mit der Sammlung Carl Hagemann durch dessen Erben in die Verwahrung des Museums."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
   p:beschreibtEreignistyp crm:E10_Transfer_of_Custody ;
   p:hinweis "Die Publikation qualifiziert die Übergabe als wahrscheinlich und das Datum als ungefähr."@de ;
@@ -155,6 +218,7 @@ a:akt-eigentuemer a p:PublizierteAussage ;
   p:katalogreihenfolge 4 ;
   p:zeitangabe "Zum Zeitpunkt der Übergabe"@de ;
   p:inhalt "Im Erläuterungstext zur Objektgeschichte bezeichnet das Städel die Eigentumsverhältnisse zum Zeitpunkt der Deponierung als ungeklärt."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
   p:recherchefrage "Wer war zum Zeitpunkt der wahrscheinlichen Deponierung um 1941 Eigentümer des Gemäldes?"@de ;
   p:hinweis "Verwahrung und Eigentum sind im Modell getrennte Aussagen mit eigener Fundstelle."@de ;
@@ -174,6 +238,7 @@ a:schlaf-fruehe-luecke a p:PublizierteAussage ;
   p:katalogreihenfolge 1 ;
   p:zeitangabe "Vor der Station Lerolle"@de ;
   p:inhalt "Der Städel-Katalog markiert einen offenen Abschnitt vor der ersten namentlich genannten Station Henry Lerolle."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
   p:recherchefrage "Welche Stationen lassen sich vor Henry Lerolle belegen?"@de ;
   p:anhaltspunkt "Henry Lerolle, Paris"@de .
@@ -184,6 +249,7 @@ a:schlaf-lerolle a p:PublizierteAussage ;
   p:katalogreihenfolge 2 ;
   p:zeitangabe "Ohne Erwerbsdatum"@de ;
   p:inhalt "Henry Lerolle in Paris ist die erste namentlich verzeichnete Station in der Objektgeschichte."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> .
 a:schlaf-lerolle-studie a p:PublizierteAussage ;
   p:betrifftWerk w:schlaf ;
@@ -191,12 +257,16 @@ a:schlaf-lerolle-studie a p:PublizierteAussage ;
   p:status p:zuordnung ;
   p:katalogreihenfolge 3 ;
   p:zeitangabe "Historischer Katalogeintrag"@de ;
-  p:inhalt "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle. Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert."@de ;
+  p:inhalt "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle. Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert. Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm."@de ;
+  p:herkunft p:gemischt ;
   dct:source <https://upload.wikimedia.org/wikipedia/commons/3/3c/L%27oeuvre_de_E._Carri%C3%A8re%3B_%28IA_gri_33125007998145%29.pdf> ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
   dct:source <https://upload.wikimedia.org/wikipedia/commons/4/44/Exposition_de_l%27uvre_de_Eug%C3%A8ne_Carri%C3%A8re_au_palais_de_l%27%C3%A9cole_nationale_des_beaux-arts%2C_quai_malaquais%2C_Mai-Juin_1907_-_Catalogue_des_uvres_expos%C3%A9es_%28IA_expositiondeluvr00carr%29.pdf> ;
+  p:teilangabe [ p:inhalt "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle."@de ; p:herkunft p:extern ; dct:source <https://upload.wikimedia.org/wikipedia/commons/3/3c/L%27oeuvre_de_E._Carri%C3%A8re%3B_%28IA_gri_33125007998145%29.pdf> ] ;
+  p:teilangabe [ p:inhalt "Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert."@de ; p:herkunft p:staedel ; dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ] ;
+  p:teilangabe [ p:inhalt "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm."@de ; p:herkunft p:extern ; dct:source <https://upload.wikimedia.org/wikipedia/commons/4/44/Exposition_de_l%27uvre_de_Eug%C3%A8ne_Carri%C3%A8re_au_palais_de_l%27%C3%A9cole_nationale_des_beaux-arts%2C_quai_malaquais%2C_Mai-Juin_1907_-_Catalogue_des_uvres_expos%C3%A9es_%28IA_expositiondeluvr00carr%29.pdf> ] ;
   p:recherchefrage "Ist die bei Geffroy genannte Studie mit dem Frankfurter Gemälde identisch?"@de ;
-  p:hinweis "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm. Die Identität der Lerolle-Studie bleibt offen."@de ;
+  p:hinweis "Die Identität der Lerolle-Studie bleibt offen."@de ;
   p:anhaltspunkt "Geffroy nennt H. Lerolle und ähnliche Maße"@de ;
   p:anhaltspunkt "Städel-Gemälde, Inv. 2414, Werkverzeichnis Rapetti Nr. 352"@de .
 a:schlaf-nachlass-lerolle a p:PublizierteAussage ;
@@ -206,6 +276,7 @@ a:schlaf-nachlass-lerolle a p:PublizierteAussage ;
   p:katalogreihenfolge 4 ;
   p:zeitangabe "1929, vermutet"@de ;
   p:inhalt "Der Katalog führt den Nachlass Lerolle im Jahr 1929 als Vermutung auf."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> .
 a:schlaf-luecke-auktion a p:PublizierteAussage ;
   p:betrifftWerk w:schlaf ;
@@ -214,6 +285,7 @@ a:schlaf-luecke-auktion a p:PublizierteAussage ;
   p:katalogreihenfolge 5 ;
   p:zeitangabe "Zwischen zwei Katalogstationen"@de ;
   p:inhalt "Zwischen dem vermuteten Nachlass Lerolle und der Genfer Versteigerung markiert der Katalog eine Überlieferungslücke."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
   p:recherchefrage "Welche Stationen lassen sich zwischen dem vermuteten Nachlass Lerolle und der Auktion in Genf belegen?"@de ;
   p:hinweis "Der erste Anhaltspunkt ist eine Hypothese. Der zweite ist tagesgenau datiert."@de ;
@@ -226,6 +298,7 @@ a:schlaf-auktion a p:PublizierteAussage ;
   p:katalogreihenfolge 6 ;
   p:zeitangabe "13. Mai 2004"@de ;
   p:inhalt "Das Bild wurde bei Pierre Bergé et Associés in Genf als Los 27 versteigert und kam zu Claus H. Wencke in Bremen."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
   p:beschreibtEreignistyp crm:E8_Acquisition .
 a:schlaf-schenkung a p:PublizierteAussage ;
@@ -235,6 +308,7 @@ a:schlaf-schenkung a p:PublizierteAussage ;
   p:katalogreihenfolge 7 ;
   p:zeitangabe "2013"@de ;
   p:inhalt "Claus H. Wencke schenkte das Gemälde 2013 dem Städelschen Kunstinstitut."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
   p:beschreibtEreignistyp crm:E8_Acquisition .
 
@@ -251,6 +325,7 @@ a:hagemann-kirchner a p:PublizierteAussage ;
   p:katalogreihenfolge 1 ;
   p:zeitangabe "Erste genannte Station"@de ;
   p:inhalt "Die Objektgeschichte führt den Künstler als erste Station auf."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> .
 a:hagemann-schenkung-carl a p:PublizierteAussage ;
   p:betrifftWerk w:hagemann ;
@@ -259,6 +334,7 @@ a:hagemann-schenkung-carl a p:PublizierteAussage ;
   p:katalogreihenfolge 2 ;
   p:zeitangabe "1933"@de ;
   p:inhalt "Das Gemälde ging 1933 als Schenkung an Carl Hagemann in Frankfurt."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> ;
   p:beschreibtEreignistyp crm:E8_Acquisition .
 a:hagemann-nachlass-hagemann a p:PublizierteAussage ;
@@ -268,6 +344,7 @@ a:hagemann-nachlass-hagemann a p:PublizierteAussage ;
   p:katalogreihenfolge 3 ;
   p:zeitangabe "1940"@de ;
   p:inhalt "Der Katalog nennt ab 1940 den Nachlass Carl Hagemanns."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> .
 a:hagemann-depositum a p:PublizierteAussage ;
   p:betrifftWerk w:hagemann ;
@@ -276,6 +353,7 @@ a:hagemann-depositum a p:PublizierteAussage ;
   p:katalogreihenfolge 4 ;
   p:zeitangabe "1941"@de ;
   p:inhalt "Der Städel-Katalog dokumentiert für 1941 ein Depositum im Museum in Frankfurt."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> ;
   p:beschreibtEreignistyp crm:E10_Transfer_of_Custody ;
   p:hinweis "Das Depositum ist eine Verwahrungsstation. Die Schenkung an das Städelsche Kunstinstitut ist für 1955 dokumentiert."@de ;
@@ -288,5 +366,6 @@ a:hagemann-schenkung-fritz a p:PublizierteAussage ;
   p:katalogreihenfolge 5 ;
   p:zeitangabe "1955"@de ;
   p:inhalt "Fritz Hagemann schenkte das Werk 1955 dem Städelschen Kunstinstitut in Frankfurt."@de ;
+  p:herkunft p:staedel ;
   dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> ;
   p:beschreibtEreignistyp crm:E8_Acquisition .

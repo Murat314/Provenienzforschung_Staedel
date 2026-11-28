@@ -33,6 +33,19 @@
       "description": "Eine historische Quelle nennt ein ähnliches Werk. Ob es mit dem Städel-Werk identisch ist, bleibt offen."
     }
   },
+  "origins": {
+    "staedel": {
+      "label": "Städel Museum"
+    },
+    "extern": {
+      "label": "Externe Quelle",
+      "short": "Extern"
+    },
+    "gemischt": {
+      "label": "Städel und externe Quellen",
+      "short": "Teils extern"
+    }
+  },
   "works": [
     {
       "id": "eisgang",
@@ -45,6 +58,92 @@
       "alt": "Expressionistische Ansicht des Mains mit Eisschollen und dunkler Frankfurter Silhouette",
       "focus": "luecke",
       "summary": "Ein abgelehntes Kaufangebot 1931, eine Erinnerung an 1939 und der belegte Verkauf an Alfred Mieth 1953.",
+      "acquisition": {
+        "id": "eisgang-mieth-1953",
+        "recordId": "mieth",
+        "label": "Erwerb von Eisgang durch Alfred Mieth",
+        "type": "E8_Acquisition",
+        "relations": [
+          {
+            "property": "P24_transferred_title_of",
+            "role": "Werk",
+            "target": {
+              "id": "eisgang",
+              "kind": "work",
+              "type": "E22_Human-Made_Object",
+              "label": "Eisgang · Inv. 2169"
+            },
+            "sources": [
+              {
+                "title": "Städel-Katalog · Eisgang, Inv. 2169",
+                "origin": "staedel",
+                "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang"
+              },
+              {
+                "title": "Beckmann-Werkverzeichnis · Nr. 224",
+                "origin": "extern",
+                "url": "https://max-beckmann.org/gemaelde/224-eisgang"
+              }
+            ]
+          },
+          {
+            "property": "P22_transferred_title_to",
+            "role": "Erwerber",
+            "target": {
+              "id": "alfred-mieth",
+              "type": "E21_Person",
+              "label": "Alfred Mieth"
+            },
+            "sources": [
+              {
+                "title": "Städel-Katalog · Eisgang, Inv. 2169",
+                "origin": "staedel",
+                "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang"
+              },
+              {
+                "title": "Beckmann-Werkverzeichnis · Nr. 224",
+                "origin": "extern",
+                "url": "https://max-beckmann.org/gemaelde/224-eisgang"
+              }
+            ]
+          },
+          {
+            "property": "P11_had_participant",
+            "role": "Am Verkauf beteiligt",
+            "target": {
+              "id": "hanna-bekker-vom-rath",
+              "type": "E21_Person",
+              "label": "Hanna Bekker vom Rath"
+            },
+            "sources": [
+              {
+                "title": "Städel-Katalog · Eisgang, Inv. 2169",
+                "origin": "staedel",
+                "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang"
+              }
+            ]
+          },
+          {
+            "property": "P4_has_time-span",
+            "role": "Jahr des Erwerbs",
+            "target": {
+              "id": "1953",
+              "type": "E52_Time-Span",
+              "label": "1953",
+              "earliest": "1953-01-01T00:00:00",
+              "latest": "1954-01-01T00:00:00"
+            },
+            "sources": [
+              {
+                "title": "Beckmann-Werkverzeichnis · Nr. 224",
+                "origin": "extern",
+                "url": "https://max-beckmann.org/gemaelde/224-eisgang"
+              }
+            ]
+          }
+        ],
+        "openQuestion": "Wer gab das Eigentum ab (P23)? Die verlinkten Quellen lassen diese Frage offen."
+      },
       "records": [
         {
           "id": "neuberger",
@@ -53,29 +152,68 @@
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
           "detail": "Zinglers Kabinett für Kunst- und Bücherfreunde in Frankfurt verkaufte das Gemälde vor 1928 an den Frankfurter Sammler Fritz Neuberger.",
-          "note": "Der Katalog nennt 1928 als zeitliche Obergrenze für den Verkauf. Ein genaues Verkaufsdatum bleibt offen."
+          "note": "Der Katalog nennt 1928 als zeitliche Obergrenze für den Verkauf. Ein genaues Verkaufsdatum bleibt offen.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "angebot-1931",
           "label": "Abgelehntes Kaufangebot",
           "time": "1931",
           "status": "dokumentiert",
-          "detail": "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab. Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an.",
+          "details": [
+            {
+              "text": "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab.",
+              "sources": [
+                {
+                  "title": "Beckmann-Werkverzeichnis · Aktenverweis, Blatt 676–677",
+                  "origin": "extern",
+                  "url": "https://max-beckmann.org/research/primaerquellen/b-zentralarchiv-i-ng-0933-angebote-von-gemaelden-1931"
+                },
+                {
+                  "title": "Zentralarchiv SMB · I/NG 0933",
+                  "origin": "extern",
+                  "url": "https://archive.spk-berlin.de/actaproweb/archive.xhtml?id=Vz++++++f991d750-227a-525c-b500-3f0a4cb1a348"
+                }
+              ]
+            },
+            {
+              "text": "Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an.",
+              "sources": [
+                {
+                  "title": "Städel Stories · Die Provenienz des Eisgang",
+                  "origin": "staedel",
+                  "url": "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
+                }
+              ]
+            }
+          ],
           "anchors": [
             "Zentralarchiv der Staatlichen Museen zu Berlin, I/NG 0933, Blatt 676–677"
           ],
           "note": "Angebot und Ablehnung sind über den publizierten Aktenverweis erschlossen. Der Wortlaut der Originalblätter bleibt zu prüfen.",
+          "detail": "Fritz Neuberger bot das Gemälde der Berliner Nationalgalerie an. Die Galerie lehnte ab. Das Städel gibt Neubergers Besitz bis mindestens Dezember 1931 als nachweisbar an.",
+          "origin": "gemischt",
           "sources": [
             {
               "title": "Beckmann-Werkverzeichnis · Aktenverweis, Blatt 676–677",
+              "origin": "extern",
               "url": "https://max-beckmann.org/research/primaerquellen/b-zentralarchiv-i-ng-0933-angebote-von-gemaelden-1931"
             },
             {
               "title": "Zentralarchiv SMB · I/NG 0933",
+              "origin": "extern",
               "url": "https://archive.spk-berlin.de/actaproweb/archive.xhtml?id=Vz++++++f991d750-227a-525c-b500-3f0a4cb1a348"
             },
             {
               "title": "Städel Stories · Die Provenienz des Eisgang",
+              "origin": "staedel",
               "url": "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
             }
           ]
@@ -95,13 +233,18 @@
           "sources": [
             {
               "title": "Städel Stories · Die Provenienz des Eisgang",
+              "origin": "staedel",
               "url": "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
-            },
+            }
+          ],
+          "relatedSources": [
             {
               "title": "Beckmann-Werkverzeichnis · Nr. 224",
+              "origin": "extern",
               "url": "https://max-beckmann.org/gemaelde/224-eisgang"
             }
-          ]
+          ],
+          "origin": "staedel"
         },
         {
           "id": "erinnerung-1939",
@@ -113,9 +256,11 @@
           "sources": [
             {
               "title": "Städel Stories · Die Provenienz des Eisgang",
+              "origin": "staedel",
               "url": "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
             }
-          ]
+          ],
+          "origin": "staedel"
         },
         {
           "id": "privat",
@@ -127,9 +272,11 @@
           "sources": [
             {
               "title": "Städel Stories · Die Provenienz des Eisgang",
+              "origin": "staedel",
               "url": "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
             }
-          ]
+          ],
+          "origin": "staedel"
         },
         {
           "id": "mieth",
@@ -137,15 +284,40 @@
           "time": "1953",
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
-          "detail": "1953 gelangte das Gemälde über Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden. Das Beckmann-Werkverzeichnis führt Mieth bis 1967 als Besitzer.",
-          "sources": [
+          "details": [
             {
-              "title": "Beckmann-Werkverzeichnis · Nr. 224",
-              "url": "https://max-beckmann.org/gemaelde/224-eisgang"
+              "text": "Der Städel-Katalog verzeichnet den Verkauf durch Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden.",
+              "sources": [
+                {
+                  "title": "Städel-Katalog · Eisgang, Inv. 2169",
+                  "origin": "staedel",
+                  "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang"
+                }
+              ]
             },
             {
-              "title": "Städel Stories · Die Provenienz des Eisgang",
-              "url": "https://stories.staedelmuseum.de/de/max-beckmanns-eisgang-bleibt-im-staedel"
+              "text": "Das Beckmann-Werkverzeichnis datiert Mieths Erwerb auf 1953 und nennt ihn bis 1967 als Besitzer.",
+              "sources": [
+                {
+                  "title": "Beckmann-Werkverzeichnis · Nr. 224",
+                  "origin": "extern",
+                  "url": "https://max-beckmann.org/gemaelde/224-eisgang"
+                }
+              ]
+            }
+          ],
+          "detail": "Der Städel-Katalog verzeichnet den Verkauf durch Hanna Bekker vom Rath an Alfred Mieth in Wiesbaden. Das Beckmann-Werkverzeichnis datiert Mieths Erwerb auf 1953 und nennt ihn bis 1967 als Besitzer.",
+          "origin": "gemischt",
+          "sources": [
+            {
+              "title": "Städel-Katalog · Eisgang, Inv. 2169",
+              "origin": "staedel",
+              "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang"
+            },
+            {
+              "title": "Beckmann-Werkverzeichnis · Nr. 224",
+              "origin": "extern",
+              "url": "https://max-beckmann.org/gemaelde/224-eisgang"
             }
           ]
         },
@@ -158,9 +330,11 @@
           "sources": [
             {
               "title": "Beckmann-Werkverzeichnis · Nr. 224",
+              "origin": "extern",
               "url": "https://max-beckmann.org/gemaelde/224-eisgang"
             }
-          ]
+          ],
+          "origin": "extern"
         },
         {
           "id": "verein",
@@ -168,7 +342,15 @@
           "time": "1994",
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
-          "detail": "Der Städelsche Museums-Verein erwarb das Gemälde 1994."
+          "detail": "Der Städelsche Museums-Verein erwarb das Gemälde 1994.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "vereinbarung",
@@ -176,7 +358,15 @@
           "time": "2017",
           "status": "dokumentiert",
           "detail": "Der Städelsche Museums-Verein traf 2017 eine Vereinbarung mit den Erben nach Fritz Neuberger. Das Werk verblieb in Frankfurt.",
-          "note": "Der Katalog führt die Vereinbarung und die ältere Überlieferungslücke als eigenständige Angaben."
+          "note": "Der Katalog führt die Vereinbarung und die ältere Überlieferungslücke als eigenständige Angaben.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/eisgang",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         }
       ]
     },
@@ -202,7 +392,15 @@
           "anchors": [
             "Wahrscheinliches Depositum um 1941"
           ],
-          "note": "Die zeitliche Lage der Lücke lässt sich aus den Angaben nicht genauer bestimmen."
+          "note": "Die zeitliche Lage der Lücke lässt sich aus den Angaben nicht genauer bestimmen.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "kirchner-nachlass",
@@ -210,7 +408,15 @@
           "time": "Zeitpunkt offen",
           "status": "hypothese",
           "detail": "Das Städel nennt den Nachlass des Künstlers als wahrscheinliche Herkunft des Gemäldes.",
-          "question": "Welche Unterlagen könnten die Zuordnung zum Nachlass bestätigen?"
+          "question": "Welche Unterlagen könnten die Zuordnung zum Nachlass bestätigen?",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "depositum",
@@ -223,7 +429,15 @@
             "Sammlung Carl Hagemann",
             "Wahrscheinliche Verwahrung um 1941"
           ],
-          "note": "Die Publikation qualifiziert die Übergabe als wahrscheinlich und das Datum als ungefähr."
+          "note": "Die Publikation qualifiziert die Übergabe als wahrscheinlich und das Datum als ungefähr.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "eigentuemer",
@@ -236,7 +450,15 @@
             "Wahrscheinliche Verwahrung um 1941",
             "Ausdrückliche Angabe im Erläuterungstext"
           ],
-          "note": "Verwahrung und Eigentum sind im Modell getrennte Aussagen mit eigener Fundstelle."
+          "note": "Verwahrung und Eigentum sind im Modell getrennte Aussagen mit eigener Fundstelle.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         }
       ]
     },
@@ -261,6 +483,14 @@
           "question": "Welche Stationen lassen sich vor Henry Lerolle belegen?",
           "anchors": [
             "Henry Lerolle, Paris"
+          ],
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
           ]
         },
         {
@@ -268,31 +498,75 @@
           "label": "Henry Lerolle",
           "time": "Ohne Erwerbsdatum",
           "status": "dokumentiert",
-          "detail": "Henry Lerolle in Paris ist die erste namentlich verzeichnete Station in der Objektgeschichte."
+          "detail": "Henry Lerolle in Paris ist die erste namentlich verzeichnete Station in der Objektgeschichte.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "lerolle-studie",
           "label": "Mögliche Lerolle-Studie",
           "time": "Historischer Katalogeintrag",
           "status": "zuordnung",
-          "detail": "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle. Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert.",
+          "details": [
+            {
+              "text": "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle.",
+              "sources": [
+                {
+                  "title": "Gustave Geffroy · L’Œuvre de E. Carrière, Abschnitt „Divers“",
+                  "origin": "extern",
+                  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/L%27oeuvre_de_E._Carri%C3%A8re%3B_%28IA_gri_33125007998145%29.pdf"
+                }
+              ]
+            },
+            {
+              "text": "Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert.",
+              "sources": [
+                {
+                  "title": "Städel-Katalog · Der Schlaf, Inv. 2414, Rapetti 352",
+                  "origin": "staedel",
+                  "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf"
+                }
+              ]
+            },
+            {
+              "text": "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm.",
+              "sources": [
+                {
+                  "title": "Pariser Ausstellungskatalog 1907 · S. 66, Nr. 42–43",
+                  "origin": "extern",
+                  "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Exposition_de_l%27uvre_de_Eug%C3%A8ne_Carri%C3%A8re_au_palais_de_l%27%C3%A9cole_nationale_des_beaux-arts%2C_quai_malaquais%2C_Mai-Juin_1907_-_Catalogue_des_uvres_expos%C3%A9es_%28IA_expositiondeluvr00carr%29.pdf"
+                }
+              ]
+            }
+          ],
           "question": "Ist die bei Geffroy genannte Studie mit dem Frankfurter Gemälde identisch?",
           "anchors": [
             "Geffroy nennt H. Lerolle und ähnliche Maße",
             "Städel-Gemälde, Inv. 2414, Werkverzeichnis Rapetti Nr. 352"
           ],
-          "note": "Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm. Die Identität der Lerolle-Studie bleibt offen.",
+          "note": "Die Identität der Lerolle-Studie bleibt offen.",
+          "detail": "Gustave Geffroy nennt eine Studie zu Le Sommeil von 65 × 81 cm bei H. Lerolle. Das Gemälde des Städel misst 66,2 × 82,3 cm und ist unten links signiert. Pariser Katalogeinträge von 1907 nennen weitere ähnlich betitelte Werke. Nr. 42 misst 62 × 79 cm und ist unten rechts signiert. Nr. 43 misst 52 × 71 cm.",
+          "origin": "gemischt",
           "sources": [
             {
               "title": "Gustave Geffroy · L’Œuvre de E. Carrière, Abschnitt „Divers“",
+              "origin": "extern",
               "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/L%27oeuvre_de_E._Carri%C3%A8re%3B_%28IA_gri_33125007998145%29.pdf"
             },
             {
               "title": "Städel-Katalog · Der Schlaf, Inv. 2414, Rapetti 352",
+              "origin": "staedel",
               "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf"
             },
             {
               "title": "Pariser Ausstellungskatalog 1907 · S. 66, Nr. 42–43",
+              "origin": "extern",
               "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Exposition_de_l%27uvre_de_Eug%C3%A8ne_Carri%C3%A8re_au_palais_de_l%27%C3%A9cole_nationale_des_beaux-arts%2C_quai_malaquais%2C_Mai-Juin_1907_-_Catalogue_des_uvres_expos%C3%A9es_%28IA_expositiondeluvr00carr%29.pdf"
             }
           ]
@@ -302,7 +576,15 @@
           "label": "Nachlass Henry Lerolle",
           "time": "1929, vermutet",
           "status": "hypothese",
-          "detail": "Der Katalog führt den Nachlass Lerolle im Jahr 1929 als Vermutung auf."
+          "detail": "Der Katalog führt den Nachlass Lerolle im Jahr 1929 als Vermutung auf.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "luecke-auktion",
@@ -315,7 +597,15 @@
             "Vermuteter Nachlass Henry Lerolle, 1929",
             "Auktion am 13. Mai 2004"
           ],
-          "note": "Der erste Anhaltspunkt ist eine Hypothese. Der zweite ist tagesgenau datiert."
+          "note": "Der erste Anhaltspunkt ist eine Hypothese. Der zweite ist tagesgenau datiert.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "auktion",
@@ -323,7 +613,15 @@
           "time": "13. Mai 2004",
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
-          "detail": "Das Bild wurde bei Pierre Bergé et Associés in Genf als Los 27 versteigert und kam zu Claus H. Wencke in Bremen."
+          "detail": "Das Bild wurde bei Pierre Bergé et Associés in Genf als Los 27 versteigert und kam zu Claus H. Wencke in Bremen.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "schenkung",
@@ -331,7 +629,15 @@
           "time": "2013",
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
-          "detail": "Claus H. Wencke schenkte das Gemälde 2013 dem Städelschen Kunstinstitut."
+          "detail": "Claus H. Wencke schenkte das Gemälde 2013 dem Städelschen Kunstinstitut.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/der-schlaf",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         }
       ]
     },
@@ -352,7 +658,15 @@
           "label": "Ernst Ludwig Kirchner",
           "time": "Erste genannte Station",
           "status": "dokumentiert",
-          "detail": "Die Objektgeschichte führt den Künstler als erste Station auf."
+          "detail": "Die Objektgeschichte führt den Künstler als erste Station auf.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "schenkung-carl",
@@ -360,14 +674,30 @@
           "time": "1933",
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
-          "detail": "Das Gemälde ging 1933 als Schenkung an Carl Hagemann in Frankfurt."
+          "detail": "Das Gemälde ging 1933 als Schenkung an Carl Hagemann in Frankfurt.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "nachlass-hagemann",
           "label": "Nachlass Carl Hagemann",
           "time": "1940",
           "status": "dokumentiert",
-          "detail": "Der Katalog nennt ab 1940 den Nachlass Carl Hagemanns."
+          "detail": "Der Katalog nennt ab 1940 den Nachlass Carl Hagemanns.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         },
         {
           "id": "depositum",
@@ -380,6 +710,14 @@
           "anchors": [
             "Depositum 1941",
             "Schenkung 1955"
+          ],
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
           ]
         },
         {
@@ -388,7 +726,15 @@
           "time": "1955",
           "status": "dokumentiert",
           "eventType": "E8_Acquisition",
-          "detail": "Fritz Hagemann schenkte das Werk 1955 dem Städelschen Kunstinstitut in Frankfurt."
+          "detail": "Fritz Hagemann schenkte das Werk 1955 dem Städelschen Kunstinstitut in Frankfurt.",
+          "origin": "staedel",
+          "sources": [
+            {
+              "url": "https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann",
+              "title": "Im Städel-Katalog nachlesen",
+              "origin": "staedel"
+            }
+          ]
         }
       ]
     }
