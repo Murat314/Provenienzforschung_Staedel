@@ -1,0 +1,253 @@
+@prefix p: <urn:staedel-provenienz-pilot:vokabular:> .
+@prefix w: <urn:staedel-provenienz-pilot:werk:> .
+@prefix a: <urn:staedel-provenienz-pilot:aussage:> .
+@prefix schema: <https://schema.org/> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+p:PublizierteAussage a rdfs:Class ; rdfs:label "Publizierte Aussage"@de .
+p:dokumentiert rdfs:label "Dokumentierte Angabe"@de ; rdfs:comment "Eine Angabe, die der Katalog ohne ausdrücklichen Unsicherheitsmarker aufführt."@de .
+p:luecke rdfs:label "Überlieferungslücke"@de ; rdfs:comment "Der Katalog markiert einen fehlenden Abschnitt der Objektgeschichte mit drei Punkten."@de .
+p:hypothese rdfs:label "Hypothese"@de ; rdfs:comment "Der Katalog stellt eine historische Angabe als Vermutung oder Wahrscheinlichkeit dar."@de .
+p:offen rdfs:label "Ausdrücklich offen"@de ; rdfs:comment "Der Erläuterungstext benennt eine konkrete ungeklärte Frage, etwa zum Eigentum."@de .
+
+w:eisgang a schema:VisualArtwork ;
+  rdfs:label "Eisgang"@de ;
+  p:kuenstler "Max Beckmann"@de ;
+  p:entstehungszeit "1923"@de ;
+  dct:identifier "Inv. 2169"@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> .
+a:eisgang-neuberger a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Verkauf an Fritz Neuberger"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 1 ;
+  p:zeitangabe "Vor 1928"@de ;
+  p:inhalt "Zinglers Kabinett für Kunst- und Bücherfreunde in Frankfurt verkaufte das Gemälde vor 1928 an den Frankfurter Sammler Fritz Neuberger."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition ;
+  p:hinweis "Der Katalog nennt 1928 als zeitliche Obergrenze für den Verkauf. Ein genaues Verkaufsdatum bleibt offen."@de .
+a:eisgang-luecke a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Lücke nach Fritz Neuberger"@de ;
+  p:status p:luecke ;
+  p:katalogreihenfolge 2 ;
+  p:zeitangabe "Zwischen zwei Katalogstationen"@de ;
+  p:inhalt "Der Katalog markiert eine Überlieferungslücke nach der Station Fritz Neuberger und vor der nächsten genannten Privatsammlung. Ihr Bestand ist spätestens 1952 angegeben."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  p:recherchefrage "Welche Zwischenstationen oder Eigentumswechsel lassen sich zwischen Fritz Neuberger und der später genannten Privatsammlung belegen?"@de ;
+  p:hinweis "Die beiden Angaben sind Anhaltspunkte aus dem Katalog. Die tatsächlichen Grenzen der Lücke bleiben offen."@de ;
+  p:anhaltspunkt "Verkauf an Fritz Neuberger vor 1928"@de ;
+  p:anhaltspunkt "Privatsammlung seit mindestens 1952"@de .
+a:eisgang-privat a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Privatsammlung"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 3 ;
+  p:zeitangabe "Seit mindestens 1952"@de ;
+  p:inhalt "Die nächste Station im Städel-Katalog ist eine Privatsammlung. Der Katalog nennt sie seit mindestens 1952."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  p:hinweis "Ein Name der Sammlung und eine frühere Datierung bleiben im Eintrag offen."@de .
+a:eisgang-mieth a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Verkauf an Alfred Mieth"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 4 ;
+  p:zeitangabe "Ohne Datum"@de ;
+  p:inhalt "Die Kunsthändlerin Hanna Bekker vom Rath in Frankfurt verkaufte das Bild an Alfred Mieth in Wiesbaden. Ein Datum führt der Katalog an dieser Stelle nicht auf."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition .
+a:eisgang-nachlass a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Nachlass Alfred Mieth"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 5 ;
+  p:zeitangabe "Ohne Datum"@de ;
+  p:inhalt "Der Werkdatensatz führt den Wiesbadener Nachlass Alfred Mieths als nächste Station auf."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> .
+a:eisgang-verein a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Erwerb durch den Museums-Verein"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 6 ;
+  p:zeitangabe "1994"@de ;
+  p:inhalt "Der Städelsche Museums-Verein erwarb das Gemälde 1994."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition .
+a:eisgang-vereinbarung a p:PublizierteAussage ;
+  p:betrifftWerk w:eisgang ;
+  rdfs:label "Vereinbarung mit den Erben"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 7 ;
+  p:zeitangabe "2017"@de ;
+  p:inhalt "Der Städelsche Museums-Verein traf 2017 eine Vereinbarung mit den Erben nach Fritz Neuberger. Das Werk verblieb in Frankfurt."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/eisgang> ;
+  p:hinweis "Der Katalog führt die Vereinbarung und die ältere Überlieferungslücke als eigenständige Angaben."@de .
+
+w:akt a schema:VisualArtwork ;
+  rdfs:label "Akt im Atelier"@de ;
+  p:kuenstler "Ernst Ludwig Kirchner"@de ;
+  p:entstehungszeit "Um 1910"@de ;
+  dct:identifier "Dep. 12R"@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> .
+a:akt-erste-luecke a p:PublizierteAussage ;
+  p:betrifftWerk w:akt ;
+  rdfs:label "Frühe Objektgeschichte"@de ;
+  p:status p:luecke ;
+  p:katalogreihenfolge 1 ;
+  p:zeitangabe "Vor dem vermuteten Depositum"@de ;
+  p:inhalt "Zu Beginn der Objektgeschichte markiert der Katalog eine Überlieferungslücke."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
+  p:recherchefrage "Welche Besitz- oder Verwahrungsstationen vor dem vermuteten Depositum lassen sich belegen?"@de ;
+  p:hinweis "Die zeitliche Lage der Lücke lässt sich aus den Angaben nicht genauer bestimmen."@de ;
+  p:anhaltspunkt "Wahrscheinliches Depositum um 1941"@de .
+a:akt-kirchner-nachlass a p:PublizierteAussage ;
+  p:betrifftWerk w:akt ;
+  rdfs:label "Nachlass Ernst Ludwig Kirchner"@de ;
+  p:status p:hypothese ;
+  p:katalogreihenfolge 2 ;
+  p:zeitangabe "Zeitpunkt offen"@de ;
+  p:inhalt "Das Städel nennt den Nachlass des Künstlers als wahrscheinliche Herkunft des Gemäldes."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
+  p:recherchefrage "Welche Unterlagen könnten die Zuordnung zum Nachlass bestätigen?"@de .
+a:akt-depositum a p:PublizierteAussage ;
+  p:betrifftWerk w:akt ;
+  rdfs:label "Übergabe in Verwahrung"@de ;
+  p:status p:hypothese ;
+  p:katalogreihenfolge 3 ;
+  p:zeitangabe "Um 1941"@de ;
+  p:inhalt "Laut Städel kam das Werk mit hoher Wahrscheinlichkeit um 1941 zusammen mit der Sammlung Carl Hagemann durch dessen Erben in die Verwahrung des Museums."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
+  p:beschreibtEreignistyp crm:E10_Transfer_of_Custody ;
+  p:hinweis "Die Publikation qualifiziert die Übergabe als wahrscheinlich und das Datum als ungefähr."@de ;
+  p:anhaltspunkt "Sammlung Carl Hagemann"@de ;
+  p:anhaltspunkt "Wahrscheinliche Verwahrung um 1941"@de .
+a:akt-eigentuemer a p:PublizierteAussage ;
+  p:betrifftWerk w:akt ;
+  rdfs:label "Eigentum bei Deponierung"@de ;
+  p:status p:offen ;
+  p:katalogreihenfolge 4 ;
+  p:zeitangabe "Zum Zeitpunkt der Übergabe"@de ;
+  p:inhalt "Im Erläuterungstext zur Objektgeschichte bezeichnet das Städel die Eigentumsverhältnisse zum Zeitpunkt der Deponierung als ungeklärt."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/akt-im-atelier> ;
+  p:recherchefrage "Wer war zum Zeitpunkt der wahrscheinlichen Deponierung um 1941 Eigentümer des Gemäldes?"@de ;
+  p:hinweis "Verwahrung und Eigentum sind im Modell getrennte Aussagen mit eigener Fundstelle."@de ;
+  p:anhaltspunkt "Wahrscheinliche Verwahrung um 1941"@de ;
+  p:anhaltspunkt "Ausdrückliche Angabe im Erläuterungstext"@de .
+
+w:schlaf a schema:VisualArtwork ;
+  rdfs:label "Der Schlaf"@de ;
+  p:kuenstler "Eugène Carrière"@de ;
+  p:entstehungszeit "1890"@de ;
+  dct:identifier "Inv. 2414"@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> .
+a:schlaf-fruehe-luecke a p:PublizierteAussage ;
+  p:betrifftWerk w:schlaf ;
+  rdfs:label "Frühe Objektgeschichte"@de ;
+  p:status p:luecke ;
+  p:katalogreihenfolge 1 ;
+  p:zeitangabe "Vor der Station Lerolle"@de ;
+  p:inhalt "Der Städel-Katalog markiert einen offenen Abschnitt vor der ersten namentlich genannten Station Henry Lerolle."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
+  p:recherchefrage "Welche Stationen lassen sich vor Henry Lerolle belegen?"@de ;
+  p:anhaltspunkt "Henry Lerolle, Paris"@de .
+a:schlaf-lerolle a p:PublizierteAussage ;
+  p:betrifftWerk w:schlaf ;
+  rdfs:label "Henry Lerolle"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 2 ;
+  p:zeitangabe "Ohne Erwerbsdatum"@de ;
+  p:inhalt "Henry Lerolle in Paris ist die erste namentlich verzeichnete Station in der Objektgeschichte."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> .
+a:schlaf-nachlass-lerolle a p:PublizierteAussage ;
+  p:betrifftWerk w:schlaf ;
+  rdfs:label "Nachlass Henry Lerolle"@de ;
+  p:status p:hypothese ;
+  p:katalogreihenfolge 3 ;
+  p:zeitangabe "1929, vermutet"@de ;
+  p:inhalt "Der Katalog führt den Nachlass Lerolle im Jahr 1929 als Vermutung auf."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> .
+a:schlaf-luecke-auktion a p:PublizierteAussage ;
+  p:betrifftWerk w:schlaf ;
+  rdfs:label "Lücke vor der Auktion"@de ;
+  p:status p:luecke ;
+  p:katalogreihenfolge 4 ;
+  p:zeitangabe "Zwischen zwei Katalogstationen"@de ;
+  p:inhalt "Zwischen dem vermuteten Nachlass Lerolle und der Genfer Versteigerung markiert der Katalog eine Überlieferungslücke."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
+  p:recherchefrage "Welche Stationen lassen sich zwischen dem vermuteten Nachlass Lerolle und der Auktion in Genf belegen?"@de ;
+  p:hinweis "Der erste Anhaltspunkt ist eine Hypothese. Der zweite ist tagesgenau datiert."@de ;
+  p:anhaltspunkt "Vermuteter Nachlass Henry Lerolle, 1929"@de ;
+  p:anhaltspunkt "Auktion am 13. Mai 2004"@de .
+a:schlaf-auktion a p:PublizierteAussage ;
+  p:betrifftWerk w:schlaf ;
+  rdfs:label "Auktion in Genf"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 5 ;
+  p:zeitangabe "13. Mai 2004"@de ;
+  p:inhalt "Das Bild wurde bei Pierre Bergé et Associés in Genf als Los 27 versteigert und kam zu Claus H. Wencke in Bremen."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition .
+a:schlaf-schenkung a p:PublizierteAussage ;
+  p:betrifftWerk w:schlaf ;
+  rdfs:label "Schenkung an das Städel"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 6 ;
+  p:zeitangabe "2013"@de ;
+  p:inhalt "Claus H. Wencke schenkte das Gemälde 2013 dem Städelschen Kunstinstitut."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/der-schlaf> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition .
+
+w:hagemann a schema:VisualArtwork ;
+  rdfs:label "Bildnis Dr. Carl Hagemann"@de ;
+  p:kuenstler "Ernst Ludwig Kirchner"@de ;
+  p:entstehungszeit "1928"@de ;
+  dct:identifier "Inv. 2058"@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> .
+a:hagemann-kirchner a p:PublizierteAussage ;
+  p:betrifftWerk w:hagemann ;
+  rdfs:label "Ernst Ludwig Kirchner"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 1 ;
+  p:zeitangabe "Erste genannte Station"@de ;
+  p:inhalt "Die Objektgeschichte führt den Künstler als erste Station auf."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> .
+a:hagemann-schenkung-carl a p:PublizierteAussage ;
+  p:betrifftWerk w:hagemann ;
+  rdfs:label "Schenkung an Carl Hagemann"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 2 ;
+  p:zeitangabe "1933"@de ;
+  p:inhalt "Das Gemälde ging 1933 als Schenkung an Carl Hagemann in Frankfurt."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition .
+a:hagemann-nachlass-hagemann a p:PublizierteAussage ;
+  p:betrifftWerk w:hagemann ;
+  rdfs:label "Nachlass Carl Hagemann"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 3 ;
+  p:zeitangabe "1940"@de ;
+  p:inhalt "Der Katalog nennt ab 1940 den Nachlass Carl Hagemanns."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> .
+a:hagemann-depositum a p:PublizierteAussage ;
+  p:betrifftWerk w:hagemann ;
+  rdfs:label "Depositum im Städel"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 4 ;
+  p:zeitangabe "1941"@de ;
+  p:inhalt "Der Städel-Katalog dokumentiert für 1941 ein Depositum im Museum in Frankfurt."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> ;
+  p:beschreibtEreignistyp crm:E10_Transfer_of_Custody ;
+  p:hinweis "Das Depositum ist eine Verwahrungsstation. Die Schenkung an das Städelsche Kunstinstitut ist für 1955 dokumentiert."@de ;
+  p:anhaltspunkt "Depositum 1941"@de ;
+  p:anhaltspunkt "Schenkung 1955"@de .
+a:hagemann-schenkung-fritz a p:PublizierteAussage ;
+  p:betrifftWerk w:hagemann ;
+  rdfs:label "Schenkung an das Städel"@de ;
+  p:status p:dokumentiert ;
+  p:katalogreihenfolge 5 ;
+  p:zeitangabe "1955"@de ;
+  p:inhalt "Fritz Hagemann schenkte das Werk 1955 dem Städelschen Kunstinstitut in Frankfurt."@de ;
+  dct:source <https://sammlung.staedelmuseum.de/de/werk/bildnis-dr-carl-hagemann> ;
+  p:beschreibtEreignistyp crm:E8_Acquisition .
